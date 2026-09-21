@@ -82,7 +82,6 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        // Keeping it simple for the DBMS project
         return NoOpPasswordEncoder.getInstance();
     }
 }

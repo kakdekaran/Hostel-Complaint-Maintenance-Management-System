@@ -85,12 +85,10 @@ public class StaffController {
         User staff = getLoggedInStaff(principal);
         Complaint complaint = complaintRepository.findById(id).orElseThrow();
         
-        // Update complaint
         complaint.setStatus("RESOLVED");
         complaint.setResolvedAt(LocalDate.now());
         complaintRepository.save(complaint);
         
-        // Find existing record and update it, or create a new one
         List<MaintenanceRecord> records = maintenanceRecordRepository.findByStaff(staff);
         MaintenanceRecord record = records.stream()
             .filter(r -> r.getComplaint().getId().equals(complaint.getId()))

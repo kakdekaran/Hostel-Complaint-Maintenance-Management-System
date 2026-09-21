@@ -74,11 +74,10 @@ public class ManagerController {
         complaint.setStatus("ASSIGNED");
         complaintRepository.save(complaint);
         
-        // Create an initial maintenance record to represent the assignment
         MaintenanceRecord record = new MaintenanceRecord();
         record.setComplaint(complaint);
         record.setStaff(staff);
-        record.setActionTaken("Assigned to " + staff.getName()); // temporary value
+        record.setActionTaken("Assigned to " + staff.getName());
         maintenanceRecordRepository.save(record);
         
         return "redirect:/manager/complaints";

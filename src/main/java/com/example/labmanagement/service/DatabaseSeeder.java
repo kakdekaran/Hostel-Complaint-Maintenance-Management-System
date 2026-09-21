@@ -44,7 +44,6 @@ public class DatabaseSeeder implements CommandLineRunner {
             student.setPhone("9876543210");
             student.setRole("STUDENT");
             
-            // Add Extended Profile Details
             student.setRollNo("CS24-105");
             student.setRegistrationNumber("REG-2024-9988");
             student.setStudyYear("Second Year");
@@ -54,7 +53,6 @@ public class DatabaseSeeder implements CommandLineRunner {
             student.setGuardianName("John Doe Sr.");
             student.setGuardianPhone("9988776655");
             
-            // Find an appropriate room (Capacity > Occupancy)
             Room assignedRoom = null;
             for (Room r : allRooms) {
                 if (userRepository.countByRoom(r) < r.getCapacity()) {

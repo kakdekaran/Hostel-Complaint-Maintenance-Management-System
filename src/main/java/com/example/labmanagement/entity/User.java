@@ -32,7 +32,6 @@ public class User {
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
     private List<Complaint> complaints;
 
-    // New Extended Profile Fields for Students
     private String rollNo;
     private String registrationNumber;
     private String studyYear;
@@ -48,8 +47,6 @@ public class User {
 
     @OneToMany(mappedBy = "staff", cascade = CascadeType.ALL)
     private List<MaintenanceRecord> maintenanceRecords;
-
-    // Getters and Setters
 
     public Long getId() {
         return id;
