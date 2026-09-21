@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Assign Complaint')}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <div class="content">
+        <h2>Assign Complaint</h2>
+        <hr>
+
+        <div class="card" style="max-width: 600px;">
+            <div class="card-header">
+                <strong>Complaint #<span th:text="${complaint.id}"></span></strong> - <span th:text="${complaint.title}"></span>
+            </div>
+            <div class="card-body">
+                <p><strong>Student:</strong> <span th:text="${complaint.student.name}"></span></p>
+                <p><strong>Room:</strong> <span th:text="${complaint.room.roomNumber}"></span></p>
+                <p><strong>Priority:</strong> <span th:text="${complaint.priority}"></span></p>
+                
+                <form th:action="@{/manager/complaints/assign/{id}(id=${complaint.id})}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Assign To (Maintenance Staff)</label>
+                        <select class="form-select" name="staffId" required>
+                            <option value="">Select Technician</option>
+                            <option th:each="s : ${staffs}" th:value="${s.id}" th:text="${s.name}"></option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Assign Complaint</button>
+                    <a href="/manager/complaints" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Dashboard')}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <div class="content">
+        <h2>Student Dashboard</h2>
+        <hr>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">My Complaints</h5>
+                        <h2 class="card-text" th:text="${myComplaints}">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Pending</h5>
+                        <h2 class="card-text" th:text="${pending}">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">In Progress</h5>
+                        <h2 class="card-text" th:text="${inProgress}">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Resolved</h5>
+                        <h2 class="card-text" th:text="${resolved}">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-2">
+            <div class="col-md-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">My Extended Profile</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Personal Details -->
+                            <div class="col-md-4 mb-3">
+                                <h6 class="text-primary border-bottom pb-2">Personal Details</h6>
+                                <p class="mb-1"><strong>Name:</strong> <span th:text="${student.name}"></span></p>
+                                <p class="mb-1"><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+                                <p class="mb-1"><strong>Phone:</strong> <span th:text="${student.phone}"></span></p>
+                                <p class="mb-1"><strong>Gender:</strong> <span th:text="${student.gender}"></span></p>
+                                <p class="mb-1"><strong>Blood Group:</strong> <span th:text="${student.bloodGroup}"></span></p>
+                            </div>
+                            
+                            <!-- Academic Details -->
+                            <div class="col-md-4 mb-3">
+                                <h6 class="text-primary border-bottom pb-2">Academic Details</h6>
+                                <p class="mb-1"><strong>Roll Number:</strong> <span th:text="${student.rollNo}"></span></p>
+                                <p class="mb-1"><strong>Reg Number:</strong> <span th:text="${student.registrationNumber}"></span></p>
+                                <p class="mb-1"><strong>Study Year:</strong> <span th:text="${student.studyYear}"></span></p>
+                                <p class="mb-1"><strong>Branch:</strong> <span th:text="${student.branch}"></span></p>
+                            </div>
+
+                            <!-- Hostel & Emergency -->
+                            <div class="col-md-4 mb-3">
+                                <h6 class="text-primary border-bottom pb-2">Emergency & Hostel</h6>
+                                <p class="mb-1"><strong>Guardian Name:</strong> <span th:text="${student.guardianName}"></span></p>
+                                <p class="mb-1"><strong>Guardian Phone:</strong> <span th:text="${student.guardianPhone}"></span></p>
+                                <div th:if="${student.room != null}" class="mt-3 p-2 bg-light border rounded">
+                                    <p class="mb-1"><strong>Room:</strong> <span th:text="${student.room.roomNumber}"></span> (Block <span th:text="${student.room.block}"></span>)</p>
+                                    <p class="mb-0"><strong>Floor:</strong> <span th:text="${student.room.floor}"></span> | <strong>Capacity:</strong> <span th:text="${student.room.capacity}"></span></p>
+                                </div>
+                                <div th:if="${student.room == null}" class="mt-3">
+                                    <p class="text-danger">No hostel room assigned yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="/student/complaints/add" class="btn btn-primary btn-lg">Report New Complaint</a>
+            <a href="/student/complaints" class="btn btn-secondary btn-lg">View My Complaints</a>
+        </div>
+    </div>
+</body>
+</html>

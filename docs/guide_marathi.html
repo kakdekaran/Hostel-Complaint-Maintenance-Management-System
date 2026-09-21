@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>DBMS Project Guide - Marathi</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; color: #333; }
+        h1 { color: #0d6efd; text-align: center; }
+        h2 { color: #198754; border-bottom: 2px solid #198754; padding-bottom: 5px; }
+        p { font-size: 16px; }
+        ul { font-size: 16px; }
+        .highlight { background-color: #f8f9fa; padding: 10px; border-left: 4px solid #ffc107; }
+        .btn-print { display: block; width: 200px; margin: 20px auto; padding: 10px; background-color: #0d6efd; color: white; text-align: center; font-size: 18px; border: none; cursor: pointer; border-radius: 5px; text-decoration: none; }
+        .btn-print:hover { background-color: #0b5ed7; }
+        @media print { .btn-print { display: none; } }
+    </style>
+</head>
+<body>
+    <button class="btn-print" onclick="window.print()">Download as PDF</button>
+    <h1>College Lab Equipment Repair & Maintenance Management System</h1>
+    <p style="text-align: center; font-style: italic;">DBMS Mini-Project Guide (Marathi)</p>
+    
+    <h2>१. प्रकल्पाची ओळख (Project Introduction)</h2>
+    <p>हा प्रकल्प महाविद्यालयाच्या प्रयोगशाळेतील (लॅबमधील) उपकरणांची दुरुस्ती आणि देखभाल व्यवस्थापित करण्यासाठी (Manage) तयार केला आहे. जेव्हा एखादे उपकरण खराब होते, तेव्हा शिक्षक किंवा विद्यार्थी त्याची तक्रार नोंदवू शकतात. त्यानंतर तंत्रज्ञ (Technician) ती तक्रार पाहून उपकरण दुरुस्त करू शकतो.</p>
+
+    <h2>२. मुख्य वैशिष्ट्ये (Main Features)</h2>
+    <ul>
+        <li><b>उपकरणांची नोंदणी (Manage Equipment):</b> लॅबमधील सर्व उपकरणांची (उदा. कॉम्प्युटर, प्रिंटर) माहिती डेटाबेसमध्ये साठवली जाते.</li>
+        <li><b>तक्रार नोंदवणे (Report Complaint):</b> उपकरण खराब झाल्यास त्याची तक्रार (Complaint) ऑनलाइन नोंदवता येते.</li>
+        <li><b>देखभाल नोंद (Maintenance Record):</b> तंत्रज्ञाने उपकरण दुरुस्त केल्यानंतर त्याने केलेला खर्च आणि दुरुस्तीचा अहवाल सेव्ह केला जातो.</li>
+    </ul>
+
+    <h2>३. तंत्रज्ञान (Technology Stack)</h2>
+    <ul>
+        <li><b>Frontend:</b> HTML, CSS, JavaScript, Bootstrap, Thymeleaf (वेबपेज डिझाईन करण्यासाठी).</li>
+        <li><b>Backend:</b> Java Spring Boot (लॉजिक आणि सर्व्हरसाठी).</li>
+        <li><b>Database:</b> MySQL (माहिती साठवण्यासाठी).</li>
+    </ul>
+
+    <h2>४. प्रोजेक्ट कसा चालवायचा? (How to Run)</h2>
+    <div class="highlight">
+        <p>१. तुमच्या कॉम्प्युटरमध्ये MySQL चालू करा.</p>
+        <p>२. MySQL मध्ये <code>lab_management</code> नावाचा डेटाबेस तयार करा.</p>
+        <p>३. Spring Boot ॲप्लिकेशन चालू करा (Run as Java Application).</p>
+        <p>४. ब्राउझरमध्ये <code>http://localhost:8080</code> हा URL उघडा.</p>
+    </div>
+
+    <h2>५. डेटाबेस टेबल्स (Database Tables)</h2>
+    <p>प्रकल्पात खालील ४ मुख्य टेबल्स आहेत:</p>
+    <ul>
+        <li><b>Users:</b> सिस्टीम वापरणाऱ्या लोकांची (Admin, Technician, User) माहिती.</li>
+        <li><b>Equipment:</b> लॅबमधील उपकरणांची यादी.</li>
+        <li><b>Complaints:</b> उपकरणांविषयी नोंदवलेल्या तक्रारी.</li>
+        <li><b>Maintenance_Records:</b> दुरुस्तीनंतर केलेली कामाची नोंद आणि खर्च.</li>
+    </ul>
+</body>
+</html>

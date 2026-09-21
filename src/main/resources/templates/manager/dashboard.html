@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manager Dashboard')}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <div class="content">
+        <h2>Manager Dashboard</h2>
+        <hr>
+
+        <div class="row mb-4">
+            <div class="col-md-2">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title">Total</h6>
+                        <h3 class="card-text" th:text="${totalComplaints}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white bg-warning mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title">Pending</h6>
+                        <h3 class="card-text" th:text="${pending}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white bg-secondary mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title">Assigned</h6>
+                        <h3 class="card-text" th:text="${assigned}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white bg-info mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title">In Progress</h6>
+                        <h3 class="card-text" th:text="${inProgress}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title">Resolved</h6>
+                        <h3 class="card-text" th:text="${resolved}">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="/manager/complaints" class="btn btn-primary btn-lg">View All Complaints</a>
+        </div>
+    </div>
+</body>
+</html>

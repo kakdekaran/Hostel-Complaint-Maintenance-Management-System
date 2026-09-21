@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Report Complaint')}"></head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+
+    <div class="content">
+        <h2>Report Complaint</h2>
+        <hr>
+
+        <div class="card" style="max-width: 600px;">
+            <div class="card-body">
+                <form th:action="@{/student/complaints/add}" th:object="${complaint}" method="post">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" th:field="*{category}" required>
+                            <option value="">Select Category</option>
+                            <option value="ELECTRICAL">ELECTRICAL</option>
+                            <option value="PLUMBING">PLUMBING</option>
+                            <option value="CLEANLINESS">CLEANLINESS</option>
+                            <option value="FURNITURE">FURNITURE</option>
+                            <option value="WIFI">WIFI</option>
+                            <option value="SECURITY">SECURITY</option>
+                            <option value="OTHER">OTHER</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-control" th:field="*{title}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" rows="3" th:field="*{description}" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Priority</label>
+                        <select class="form-select" th:field="*{priority}" required>
+                            <option value="">Select Priority</option>
+                            <option value="LOW">LOW</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="HIGH">HIGH</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Submit Complaint</button>
+                    <a href="/student/dashboard" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
