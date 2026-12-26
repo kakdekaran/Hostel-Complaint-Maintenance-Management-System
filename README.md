@@ -27,7 +27,7 @@ This project aims to build a role-based **Hostel Complaint & Maintenance Managem
 4. **maintenance_records**: Stores the work history done by staff on a complaint.
 
 ## ER Diagram
-Refer to `docs/ER-Diagram.md` for the database schema relationships.
+Refer to `database/ER-Diagram.md` for the database schema relationships.
 
 ## How to Run
 1. Create a MySQL database named `hostel_management`.
